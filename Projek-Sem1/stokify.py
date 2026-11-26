@@ -5,22 +5,22 @@ from datetime import datetime
 
 
 def file_user():
-    if not os.path.exists('user.csv'):
-        user = {
+    if not os.path.exists('user.csv'): 
+        user = {                        
             'Username' : ['admin'],
             'Password' : ['Admin123'],
             'Nama' : ['Administrator'],
             'Role' : ['admin']
             }
-        user = pd.DataFrame(user)
-        user.to_csv('user.csv', index = False)
+        user = pd.DataFrame(user)   
+        user.to_csv('user.csv', index = False) 
 
 
 def file_kategori():
     if not os.path.exists('data_kategori.csv'):
         kategori = {
-            'ID Kategori' : ['KTG001', 'KTG002', 'KTG003'],
-            'Nama Kategori' : ['ATK', 'Elektronik', 'Perabotan']
+            'ID Kategori' : ['KTG001', 'KTG002', 'KTG003'], 
+            'Nama Kategori' : ['ATK', 'Elektronik', 'Perabotan']  
             }
         kategori = pd.DataFrame(kategori)
         kategori.to_csv('data_kategori.csv', index = False)
@@ -33,8 +33,8 @@ def file_barang():
             'Nama Barang' : [],
             'Kategori' : [],
             'Harga (Rp)' : [],
-            'Stok' : []
-            }
+            'Stok' : []     
+            }  
         barang = pd.DataFrame(barang)
         barang.to_csv('data_barang.csv', index = False)
 
@@ -57,7 +57,7 @@ def file_transaksi():
 
 
 def header():
-    tampilan = """
+    tampilan = """  
 ==================================================
 |                  SELAMAT DATANG                |
 |                    DI STOKIFY                  |
@@ -69,7 +69,7 @@ def header():
 |   [2] Registrasi Staff                         |
 |   [3] Keluar Program                           |
 |                                                |
-=================================================="""
+=================================================="""  
     print(tampilan)
 
 
@@ -127,7 +127,7 @@ def cek_password(password):
     if len(password) < 6:
         kurang.append('minimal 6 karakter')
     if not ada_besar:
-        kurang.append('huruf BESAR')
+        kurang.append('huruf besar')
     if not ada_angka:
         kurang.append('angka')
     return kurang
@@ -149,7 +149,7 @@ def pilih_nomor(teks, jumlah):
     try:
         nomor = int(input(teks))
     except ValueError:
-        gagal('Nomornya harus angka yaaa :D')
+        gagal('Nomornya harus angka ya')
         return -1
 
     if nomor == 0:
@@ -741,7 +741,7 @@ def hapus_barang():
         print(f'\nBarang "{nama}" Tidak Dihapus!')
         input('Enter Untuk Lanjut')
     else:
-        gagal('Input Yang Benar Yaaa :D')
+        gagal('Input Yang Benar ya')
 
 
 def cari_barang():
@@ -757,7 +757,7 @@ def cari_barang():
     cocok_nama = z['Nama Barang'].str.contains(kata, case = False, regex = False)
     hasil = z[cocok_kode | cocok_nama]
 
-    print(f'\nHasil pencarian "{kata}":')
+    print(f'\nHasil pencarian "{kata}":')   
     if len(hasil) == 0:
         print('\nBarang tidak ditemukan.')
     else:
@@ -904,7 +904,7 @@ def catat_barang(username, jenis):
     try:
         jumlah = int(input(f'Jumlah "{nama}" (stok saat ini {stok_awal}): '))
     except ValueError:
-        gagal('Jumlah harus angka yaaa :D')
+        gagal('Jumlah harus angka ya')
         return
 
     if jumlah <= 0:
@@ -1062,6 +1062,5 @@ def laporan_aset():
     print(f'Total Nilai Aset Gudang  : {rupiah(total_nilai)}')
     print(50 * '=')
     input('\nEnter Untuk Lanjut')
-
 
 menu_awal()
